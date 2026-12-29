@@ -1,0 +1,45 @@
+<div class="page subpage">
+  <a class="back-link" routerLink="/events">← Tous les événements</a>
+  @if (event(); as item) {
+    <article class="detail">
+      <img class="cover" [src]="item.imageUrl" alt="" width="768" height="341">
+      <div class="detail-content">
+        <p class="category">{{ item.category }}</p>
+        <h1>{{ item.title }}</h1>
+        <p class="description">{{ item.description }}</p>
+        <dl>
+          <div>
+            <dt>Date</dt>
+            <dd><time [attr.datetime]="item.date">{{ item.date | date:'EEEE d MMMM y' }}</time></dd>
+          </div>
+          <div>
+            <dt>Lieu</dt>
+            <dd>{{ item.place }}</dd>
+          </div>
+          <div>
+            <dt>Tarif</dt>
+            <dd>
+              @if (item.price === 0) {
+                Gratuit
+              } @else {
+                {{ item.price | currency:'TND':'code':'1.0-0' }}
+              }
+            </dd>
+          </div>
+        </dl>
+        <button type="button" class="button" (click)="favorites.toggle(item.id)">
+          @if (favorites.ids().has(item.id)) {
+            Retirer des favoris
+          } @else {
+            Ajouter aux favoris
+          }
+        </button>
+      </div>
+    </article>
+  } @else {
+    <section class="notice">
+      <h1>Événement introuvable</h1>
+      <p>Aucun événement ne correspond à cet identifiant.</p>
+    </section>
+  }
+</div>

@@ -1,0 +1,20 @@
+header { background: white; border-bottom: 1px solid var(--line); }
+.inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 67px; }
+.brand { display: inline-flex; align-items: center; gap: 8px; font-size: 1.2rem; font-weight: 850; letter-spacing: -.05em; }
+.mark {
+  display: grid;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  border-radius: 9px;
+  background: var(--accent);
+  color: white;
+  font-size: 1.12rem;
+}
+a { color: var(--ink); text-decoration: none; }
+nav { display: flex; align-items: center; gap: 4px; }
+nav a { padding: 8px clamp(6px, 2vw, 14px); border-radius: 8px; font-size: .85rem; font-weight: 700; white-space: nowrap; }
+nav a:hover, nav a.active { background: #efe7fc; color: var(--accent); }
+@media (max-width: 380px) {
+  .inner { flex-wrap: wrap; padding-block: 9px; }
+}
