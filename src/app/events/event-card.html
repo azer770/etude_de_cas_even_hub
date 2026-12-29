@@ -1,0 +1,28 @@
+@let item = event();
+<article class="card" [attr.aria-labelledby]="'event-title-' + item.id">
+  <div class="cover">
+    <img [src]="item.imageUrl" alt="" width="640" height="360">
+    <span class="category">{{ item.category | uppercase }}</span>
+    <button type="button" class="heart" [class.active]="favorite()" [attr.aria-pressed]="favorite()"
+      [attr.aria-label]="'Favori : ' + item.title"
+      [title]="favorite() ? 'Retirer des favoris' : 'Ajouter aux favoris'"
+      (click)="favoriteToggled.emit(item.id)">
+      <span aria-hidden="true">{{ favorite() ? '♥' : '♡' }}</span>
+    </button>
+  </div>
+  <div class="content">
+    <time [attr.datetime]="item.date">{{ item.date | date:'EEEE d MMMM y' }}</time>
+    <h2 [id]="'event-title-' + item.id">{{ item.title }}</h2>
+    <p>{{ item.place }}</p>
+    <div class="actions">
+      <strong [class.free]="item.price === 0">
+        @if (item.price === 0) {
+          Gratuit
+        } @else {
+          {{ item.price | currency:'TND':'code':'1.0-0' }}
+        }
+      </strong>
+      <a [routerLink]="['/events', item.id]">Voir les détails <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</article>

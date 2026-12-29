@@ -1,0 +1,42 @@
+<div class="page catalog">
+  <section class="hero" aria-labelledby="catalog-heading">
+    <div class="hero-content">
+      <p class="eyebrow">La vie du campus</p>
+      <h1 id="catalog-heading">Les événements<br>du campus<span>.</span></h1>
+      <p>Ateliers, conférences, rencontres et sport. Trouvez les activités qui vous intéressent et gardez-les en favoris.</p>
+    </div>
+    <div class="hero-shape" aria-hidden="true"></div>
+  </section>
+
+  <section class="catalog-list" aria-labelledby="events-heading">
+    <div class="section-heading">
+      <h2 id="events-heading">À l’affiche</h2>
+      <button type="button" class="favorites" [attr.aria-pressed]="favoritesOnly()"
+        (click)="toggleFavorites()">
+        <span aria-hidden="true">♡</span> Mes favoris <strong>{{ favorites.count() }}</strong>
+      </button>
+    </div>
+    <div class="filters" role="group" aria-label="Filtrer par catégorie">
+      <button type="button" [attr.aria-pressed]="category() === null" (click)="category.set(null)">Tous</button>
+      @for (item of categories(); track item) {
+        <button type="button" [attr.aria-pressed]="category() === item" (click)="category.set(item)">
+          {{ item }}
+        </button>
+      }
+    </div>
+    <p class="result-count" aria-live="polite">
+      {{ visibleEvents().length }} {{ visibleEvents().length > 1 ? 'événements' : 'événement' }}
+    </p>
+    <div class="event-grid">
+      @for (event of visibleEvents(); track event.id) {
+        <app-event-card [event]="event" [favorite]="favorites.ids().has(event.id)"
+          (favoriteToggled)="favorites.toggle($event)" />
+      } @empty {
+        <div class="empty">
+          <p>Aucun événement disponible</p>
+          <button type="button" (click)="resetFilters()">Afficher tous les événements</button>
+        </div>
+      }
+    </div>
+  </section>
+</div>
